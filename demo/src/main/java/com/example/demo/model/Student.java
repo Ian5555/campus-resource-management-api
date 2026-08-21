@@ -1,5 +1,5 @@
 package com.example.demo.model;
-import jakarta.persistence.Entity;
+import jakarta.persistence.Entity; // This annotation tells spring boot "This class is a model for the database. It will be used to create a table in the database and to store data in that table."
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -22,6 +22,7 @@ public class Student {
    
 
 // Constructor builds the student when the API gets a request.
+// If this line of code was deleted and the Student class didn't have a constructor, we would have to create a new student object and then set each field individually, which would be more verbose and less efficient. By having a constructor that takes all the necessary information as parameters, we can create a new student object in one line of code and ensure that all the necessary information is provided when creating a new student.
     public Student(Integer id, String name, String major, String targetRole) {
         this.id = id;
         this.name = name;

@@ -27,6 +27,7 @@ submitButton.addEventListener("click", function(event) {
     };
     // Springboot dosent speak in JavaScript, so we need to convert our JavaScript object into a JSON string
     // We use a built in tool called JSON.stringify to do this
+    // If we deleted this line of code and tried to send the JavaScript object directly to Spring Boot, it would not work because Spring Boot expects the data to be in JSON format, and it would not know how to interpret the JavaScript object. By converting the JavaScript object into a JSON string, we can ensure that the data is in the correct format for Spring Boot to process it properly.
     const payload = JSON.stringify(newStudent);
     // Print the payload to prove we made it
     console.log("JSON Payload: " + payload);
@@ -39,12 +40,12 @@ submitButton.addEventListener("click", function(event) {
     
     // Default to creating a new student with POST
     let httpMethod = "POST"; // We will send the data to this URL by default, but if we are updating an existing student, we will change this URL to include the student ID
-    let fetchURL = "http://localhost:8082/api/students"; 
+    let fetchURL = "/api/students"; 
 
     // But if the hidden ID exists we flip the switch to update the student with PUT
     if (hiddenID) {
         httpMethod = "PUT"; // Change the HTTP method to PUT for updating an existing student the differnce between POST and PUT is that POST is used to create a new resource and PUT is used to update an existing resource
-        fetchURL = `http://localhost:8082/api/students/${hiddenID}`; // Change the URL to include the student ID for updating an existing student
+        fetchURL = `/api/students/${hiddenID}`; // Change the URL to include the student ID for updating an existing student
     }
 
     // Now we send the fetch using our smart variables!, a fetch is a tool that allows us to send HTTP requests from JavaScript to a server, in this case we will send the student data to our Spring Boot server
@@ -79,7 +80,7 @@ submitButton.addEventListener("click", function(event) {
 // A new method to grab all students from the database
 function loadStudents() {
     // Reach out to Spring Boot server aka GET request pull from JSON array of students
-    fetch("http://localhost:8082/api/students") // We send a GET request to this URL to get all students
+    fetch("/api/students") // We send a GET request to this URL to get all students
     .then(function(response) { // This is a callback function that will run when we get a response from Spring Boot
         return response.json(); // We take the response and convert it from JSON string back into a JavaScript array of student objects
     })
@@ -122,7 +123,7 @@ loadStudents();
 // A new method to delete a student from the database
 function deleteStudent(studentId) {
 
-    fetch(`http://localhost:8082/api/students/${studentId}`, {
+    fetch(`/api/students/${studentId}`, {
         method: "DELETE"
      })
      .then(function(response) {
