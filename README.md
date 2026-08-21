@@ -44,8 +44,9 @@ This application follows a standard Client-Server architecture:
 This MVP is Phase 1 of a larger "CS Career Navigator" platform. Future development phases include:
 
 * **Data Persistence & Schema Expansion:** Migrating from the local H2 in-memory database to a relational **PostgreSQL** instance (hosted on Amazon RDS). Expanding the `Student` entity schema to track `skillsList` and `applicationStatus`.
-* **Rule-Based Roadmap Engine:** Implementing backend logic to dynamically generate actionable, step-by-step skill preparation paths based on the user's `targetRole` (e.g., automatically generating a Linux/AWS learning path for aspiring Cloud Engineers).
-✅ Cloud Infrastructure Migration: Deployed Spring Boot API to AWS EC2. Live URL active.
+* Rule-Based Roadmap Engine: Implementing backend logic to dynamically generate actionable, step-by-step skill preparation paths based on the user's targetRole.
+
+* ✅ Cloud Infrastructure Migration: Deployed Spring Boot API to AWS EC2. Live URL active: http://18.219.74.242:8082
 * **Target Scraping Engine:** Integrating **Python** scripts to automate background web scraping of active job postings, matching real-world corporate demands with student profiles.
 
 ---
