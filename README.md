@@ -2,7 +2,10 @@
 # CS Internship Tracker 🚀
 
 A Full-Stack CRUD (Create, Read, Update, Delete) application built to manage and track computer science internship targets. This project demonstrates a complete end-to-end software architecture, connecting a dynamic JavaScript user interface to a Java Spring Boot REST API and an underlying relational database.
+## 🚀 Live Demo
+**Live URL:** http://18.219.74.242:8082
 
+> Add a student, edit their target role, or delete them — all without page reloads.
 ## 💻 Tech Stack
 **Frontend:**
 * HTML5 & CSS3
@@ -42,7 +45,7 @@ This MVP is Phase 1 of a larger "CS Career Navigator" platform. Future developme
 
 * **Data Persistence & Schema Expansion:** Migrating from the local H2 in-memory database to a relational **PostgreSQL** instance (hosted on Amazon RDS). Expanding the `Student` entity schema to track `skillsList` and `applicationStatus`.
 * **Rule-Based Roadmap Engine:** Implementing backend logic to dynamically generate actionable, step-by-step skill preparation paths based on the user's `targetRole` (e.g., automatically generating a Linux/AWS learning path for aspiring Cloud Engineers).
-* **Cloud Infrastructure Migration:** Decoupling the monolith by hosting frontend assets in an **AWS S3** bucket and deploying the Spring Boot API to **AWS Elastic Beanstalk / EC2**.
+✅ Cloud Infrastructure Migration: Deployed Spring Boot API to AWS EC2. Live URL active.
 * **Target Scraping Engine:** Integrating **Python** scripts to automate background web scraping of active job postings, matching real-world corporate demands with student profiles.
 
 ---
