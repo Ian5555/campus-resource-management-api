@@ -46,6 +46,43 @@ public class StudentController {
         repository.deleteById(id); // This uses the deleteById method provided by JpaRepository to delete the student with the given id from the database.
         return "Student with id " + id + " deleted successfully"; // This returns a success message in the response.
     }
+    @GetMapping("/roadmap/{targetRole}") // This annotation tells spring boot "This method will handle GET requests to the /api/students/roadmap/{targetRole} endpoint. The {targetRole} in the endpoint will be passed as a parameter to the method."
+    public List<String> getRoadmap(@PathVariable String targetRole) { // This annotation tells spring boot "This method will handle GET requests to the /api/students/roadmap/{targetRole} endpoint. The {targetRole} in the endpoint will be passed as a parameter to the method."
+    if (targetRole.equalsIgnoreCase("Cloud Engineer")) {
+        return List.of(
+            "Learn Linux fundamentals",
+            "Get AWS Cloud Practitioner certification",
+            "Build and deploy a REST API to EC2",
+            "Learn Python basics",
+            "Complete the Cloud Resume Challenge"
+        );
+         } else if (targetRole.equalsIgnoreCase("QA Analyst")) {
+        return List.of(
+            "Learn SQL fundamentals",
+            "Study software testing methodologies",
+            "Practice writing test cases",
+            "Learn JUnit testing framework",
+            "Build a project you can manually test and document"
+        );
+    } else if (targetRole.equalsIgnoreCase("Business Systems Analyst")) {
+        return List.of(
+            "Learn SQL and data querying",
+            "Study business process documentation",
+            "Learn basic Python for data analysis",
+            "Get familiar with enterprise software platforms",
+            "Build a project that solves a real business problem"
+        );
+         } else if (targetRole.equalsIgnoreCase("Cybersecurity")) {
+        return List.of(
+            "Get CompTIA Security+ certification",
+            "Build a home lab environment",
+            "Learn networking fundamentals",
+            "Study common attack vectors and defenses",
+            "Complete TryHackMe or HackTheBox challenges"
+        );
+    }
+    return List.of("Valid roles: Cloud Engineer, QA Analyst, Business Systems Analyst, Cybersecurity");
+}
 
 
 }
