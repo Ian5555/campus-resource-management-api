@@ -84,5 +84,10 @@ public class StudentController {
     return List.of("Valid roles: Cloud Engineer, QA Analyst, Business Systems Analyst, Cybersecurity");
 }
 
+@GetMapping("/report/target-role-counts") // This annotation tells spring boot "Thil handle GET reques method will handle GET requests to the /api/students/report/target-role-counts endpoint. It will return a report of the number of students for each target role."
+public List<Object[]> getTargetRoleCounts() { 
+    return repository.countStudentsByTargetRole(); // This uses the custom query defined in the StudentRepository interface to count the number of students for each target role and return the result in the response. The result is a list of objects, where each object is an array containing the target role and the count of students for that role.
+}
+
 
 }
