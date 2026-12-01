@@ -1,0 +1,296 @@
+{
+  "info": {
+    "name": "CS Internship Tracker - API Verification",
+    "description": "Manual integration tests for the existing Spring Boot student-profile API. Run with Collection Runner in order against your local server on port 8082. Created Dec 1 2026. Tests do not demonstrate historical Postman use before this date.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8082"
+    },
+    {
+      "key": "studentId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "01 - List students (GET)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/students",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "students"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Returns an array\", () => pm.expect(pm.response.json()).to.be.an(\"array\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 - Create test student (POST)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/students",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "students"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Postman Test Student\",\n  \"major\": \"Computer Science\",\n  \"targetRole\": \"QA Analyst\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "const created = pm.response.json();",
+              "pm.test(\"Created record has a numeric id\", () => pm.expect(created.id).to.be.a(\"number\"));",
+              "pm.test(\"Correct role saved\", () => pm.expect(created.targetRole).to.eql(\"QA Analyst\"));",
+              "if (created.id !== undefined && created.id !== null) pm.collectionVariables.set(\"studentId\", String(created.id));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 - Update student (PUT)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/students/{{studentId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "students",
+            "{{studentId}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Postman Test Student\",\n  \"major\": \"Computer Science\",\n  \"targetRole\": \"Cloud Engineer\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "const updated = pm.response.json();",
+              "pm.test(\"Role updated\", () => pm.expect(updated.targetRole).to.eql(\"Cloud Engineer\"));",
+              "pm.test(\"Same student ID\", () => pm.expect(String(updated.id)).to.eql(pm.collectionVariables.get(\"studentId\")));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 - Verify update (GET)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/students",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "students"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "const students = pm.response.json();",
+              "const matched = students.find(s => String(s.id) === pm.collectionVariables.get(\"studentId\"));",
+              "pm.test(\"Updated record exists\", () => pm.expect(matched).to.exist);",
+              "pm.test(\"Role persisted\", () => pm.expect(matched.targetRole).to.eql(\"Cloud Engineer\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 - Target-role report (GET)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/students/report/target-role-counts",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "students",
+            "report",
+            "target-role-counts"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Returns grouped counts\", () => pm.expect(pm.response.json()).to.be.an(\"array\"));",
+              "pm.test(\"Cloud Engineer included with positive count\", () => { const found = pm.response.json().find(row => row[0] === \"Cloud Engineer\"); pm.expect(found).to.exist; pm.expect(Number(found[1])).to.be.above(0); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 - Roadmap (GET)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/students/roadmap/QA%20Analyst",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "students",
+            "roadmap",
+            "QA%20Analyst"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Returns career checklist\", () => pm.expect(pm.response.json()).to.be.an(\"array\"));",
+              "pm.test(\"Includes SQL skill\", () => pm.expect(pm.response.json()).to.include(\"Learn SQL fundamentals\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "07 - Delete test student (DELETE)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/students/{{studentId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "students",
+            "{{studentId}}"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Delete response includes success message\", () => pm.expect(pm.response.text()).to.include(\"deleted successfully\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "08 - Verify deletion (GET)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/students",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "students"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "const found = pm.response.json().some(s => String(s.id) === pm.collectionVariables.get(\"studentId\"));",
+              "pm.test(\"Test record removed\", () => pm.expect(found).to.eql(false));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
